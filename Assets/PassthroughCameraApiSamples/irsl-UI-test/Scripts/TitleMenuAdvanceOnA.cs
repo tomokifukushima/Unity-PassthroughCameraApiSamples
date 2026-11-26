@@ -138,7 +138,7 @@ namespace PassthroughCameraSamples.IrslUiTest
                     SetRobotMenuInteractionEnabled(false);
                 }
 
-                var selectionController = FindObjectOfType<RobotSelectionMenuController>();
+                var selectionController = FindAnyObjectByType<RobotSelectionMenuController>();
                 if (selectionController != null)
                 {
                     selectionController.ArmFaceButtonReleaseGuard();

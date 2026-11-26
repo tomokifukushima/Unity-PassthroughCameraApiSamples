@@ -18,7 +18,7 @@ namespace PassthroughCameraSamples.MultiObjectDetection
 
         private void Awake()
         {
-            m_camera = FindFirstObjectByType<OVRCameraRig>();
+            m_camera = FindAnyObjectByType<OVRCameraRig>();
         }
 
         private void LateUpdate()

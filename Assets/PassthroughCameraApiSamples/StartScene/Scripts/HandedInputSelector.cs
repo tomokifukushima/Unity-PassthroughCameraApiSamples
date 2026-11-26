@@ -13,8 +13,8 @@ namespace PassthroughCameraSamples.StartScene
 
         private void Start()
         {
-            var cameraRig = FindFirstObjectByType<OVRCameraRig>();
-            var inputModule = FindFirstObjectByType<OVRInputModule>();
+            var cameraRig = FindAnyObjectByType<OVRCameraRig>();
+            var inputModule = FindAnyObjectByType<OVRInputModule>();
             inputModule.rayTransform = cameraRig.rightHandAnchor;
         }
     }

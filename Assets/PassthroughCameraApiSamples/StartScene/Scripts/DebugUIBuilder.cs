@@ -90,7 +90,7 @@ namespace PassthroughCameraSamples.StartScene
             Instance = this;
             m_menuOffset = transform.position;
             gameObject.SetActive(false);
-            m_rig = FindFirstObjectByType<OVRCameraRig>();
+            m_rig = FindAnyObjectByType<OVRCameraRig>();
             for (var i = 0; i < m_toEnable.Count; ++i)
             {
                 m_toEnable[i].SetActive(false);
@@ -114,7 +114,7 @@ namespace PassthroughCameraSamples.StartScene
                 _ = Instantiate(m_uiHelpersToInstantiate);
             }
 
-            m_lp = FindFirstObjectByType<LaserPointer>();
+            m_lp = FindAnyObjectByType<LaserPointer>();
             if (!m_lp)
             {
                 Debug.LogError("Debug UI requires use of a LaserPointer and will not function without it. " +

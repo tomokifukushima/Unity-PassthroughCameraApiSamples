@@ -25,7 +25,7 @@ namespace PassthroughCameraSamples.IrslMarker
 
         [Header("AprilTag Settings")]
         [Tooltip("マーカーの一辺のサイズ（メートル）。16cm なら 0.16")]
-        [SerializeField] private float m_tagSize = 0.20f;
+        [SerializeField] private float m_tagSize = 0.126f;
         [Tooltip("検出対象のマーカー ID")]
         [SerializeField] private int m_targetTagId = 0;
         [Tooltip("処理を間引く倍率。大きいほど速いが精度低下。1 or 2 を推奨")]
@@ -83,6 +83,9 @@ namespace PassthroughCameraSamples.IrslMarker
 
         /// <summary>キャリブレーション済みかどうか</summary>
         public bool IsCalibrated => m_isCalibrated;
+
+        /// <summary>デバッグ/状態表示文字列（Tag ID・距離などを含む）</summary>
+        public string StatusText => m_statusText;
 
         /// <summary>トラッキング空間 → ロボット空間の変換行列</summary>
         public Matrix4x4 TrackingToRobot => m_trackingToRobot;
@@ -450,6 +453,7 @@ namespace PassthroughCameraSamples.IrslMarker
 
         // ---- WorldSpace デバッグパネル ----
         private TextMesh m_debugText;
+        [SerializeField] private bool m_showWorldDebugPanel = false;
         [System.NonSerialized] public bool HideDebugPanel = false;
 
         private void CreateDebugPanel()
@@ -473,7 +477,7 @@ namespace PassthroughCameraSamples.IrslMarker
 
         private void UpdateDebugPanel()
         {
-            if (HideDebugPanel)
+            if (!m_showWorldDebugPanel || HideDebugPanel)
             {
                 if (m_debugText != null)
                     m_debugText.gameObject.SetActive(false);
